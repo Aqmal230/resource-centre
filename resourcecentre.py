@@ -1,6 +1,12 @@
 # ============================================================
 # Resource Centre System
 # ============================================================
+MENU_MIN = 0
+MENU_MAX = 5
+TYPE_CAMERA = 1
+TYPE_LAPTOP = 2
+AVAILABLE = "Yes"
+LOANED = "No"
 
 c = [
     ["C001", "Nikon COOLPIX L32", "Yes", ""],
@@ -13,17 +19,24 @@ l = [
     ["L003", "HP Pavilion Plus 14", "Yes", ""],
 ]
 
+def count_available(items):
+    count = 0
+    for item in items:
+        if item[2] == "Yes":
+            count = count + 1
+    return count
 
 def menu():
     x = -1
-    # valid choices are 0 to 4 (0 = Quit)
-    while not 0 <= x <= 5:
+    # valid choices are 0 to 5 (0 = Quit)
+    while not MENU_MIN <= x <= MENU_MAX:
         print("\n==============================================")
         print("RESOURCE CENTRE SYSTEM:")
         print("1. Add item")
         print("2. Display available items")
         print("3. Loan item")
         print("4. Return item")
+        print("5. Show how many items are available")
         print("0. Quit")
         x = int(input("Enter your choice >"))
         if not 0 <= x <= 5:
@@ -130,7 +143,10 @@ def go():
                         print("Laptop", tag, "returned.")
             else:
                 print("Invalid item type.")
-
+        elif x == 5:
+                print("Cameras available:", count_available(c))
+                print("Laptops available:", count_available(l))    
+        
         else:
             print("Invalid choice.")
 
